@@ -1,16 +1,12 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/stores';
-
-	declare const __GIT_HASH__: string;
-	declare const __BUILD_TIME__: string;
+	import { page } from '$app/state';
+	import { formatDate } from '$lib/posts';
 
 	let { children } = $props();
 
 	const hash = __GIT_HASH__;
-	const builtAt = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
-		year: 'numeric', month: 'long', day: 'numeric'
-	});
+	const builtAt = formatDate(__BUILD_TIME__);
 
 	const links = [
 		{ href: '/', label: 'about' },
@@ -34,7 +30,7 @@
 				{#each links as link}
 					<a
 						href={link.href}
-						class="text-sm transition-colors {$page.url.pathname === link.href || (link.href !== '/' && $page.url.pathname.startsWith(link.href))
+						class="text-sm transition-colors {page.url.pathname === link.href || (link.href !== '/' && page.url.pathname.startsWith(link.href))
 							? 'text-gray-900 font-medium'
 							: 'text-gray-500 hover:text-gray-900'}"
 					>

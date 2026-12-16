@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { formatDate } from '$lib/posts';
+
 	let { data } = $props();
 </script>
 
@@ -26,7 +28,7 @@
 							{/if}
 						</div>
 						<time class="text-xs text-gray-400 shrink-0" datetime={post.date}>
-							{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+							{formatDate(post.date)}
 						</time>
 					</div>
 					{#if post.description}

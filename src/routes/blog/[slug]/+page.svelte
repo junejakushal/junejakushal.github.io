@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { formatDate } from '$lib/posts';
+
 	let { data } = $props();
 </script>
 
@@ -14,7 +16,7 @@
 		<h1 class="text-2xl font-semibold tracking-tight">{data.title}</h1>
 		<div class="flex items-center gap-3 text-sm text-gray-400">
 			<time datetime={data.date}>
-				{new Date(data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+				{formatDate(data.date)}
 			</time>
 		</div>
 	</header>
@@ -26,7 +28,7 @@
 		prose-pre:bg-gray-50 prose-pre:border prose-pre:border-gray-200
 		prose-blockquote:border-l-gray-300 prose-blockquote:text-gray-600
 		prose-hr:border-gray-200">
-		<svelte:component this={data.content} />
+		<data.content />
 	</div>
 
 	<div class="mt-16 pt-8 border-t border-gray-100">

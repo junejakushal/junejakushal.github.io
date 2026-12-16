@@ -1,65 +1,27 @@
-# sv
+# junejakushal.github.io
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Personal site and blog built with SvelteKit, Tailwind CSS, and mdsvex.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Development
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.12.5 create --template minimal --types ts --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+Open `http://localhost:5173`. Draft posts (`draft = true`) are visible in dev mode and hidden in production builds.
 
-To create a production version of your app:
+## Build & Preview
 
 ```sh
 npm run build
+npm run preview
 ```
 
-You can preview the production build with `npm run preview`.
+Open `http://localhost:4173`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Preview commands
-
-This project uses `pnpm`.
-
-Start the development server (live reload, draft posts shown):
+## Type Check
 
 ```sh
-pnpm run dev
+npm run check
 ```
-
-Then open the printed URL (usually `http://localhost:5173`).
-
-Build and preview the production site:
-
-```sh
-pnpm run build
-pnpm run preview
-```
-
-Then open the printed URL (usually `http://localhost:4173`).
-
-The MDX test page with the interactive digit canvas is at `/writings/writings-tab-test`.

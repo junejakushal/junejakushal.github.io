@@ -1,35 +1,16 @@
 import { error } from '@sveltejs/kit';
+import { getPost, getPosts } from '$lib/posts';
 
-export const prerender = true;
+export function load({ params }) {
+	const post = getPost(params.slug);
 
-export async function load({ params }) {
-	const modules = import.meta.glob(['/src/posts/*.md', '/src/posts/*.mdx']);
-
-	const postModule = modules[`/src/posts/${params.slug}.md`] ?? modules[`/src/posts/${params.slug}.mdx`];
-
-	if (!postModule) {
+	if (!post) {
 		throw error(404, 'Post not found');
 	}
 
-	const mod = await postModule() as any;
-
-	if (!import.meta.env.DEV && mod.metadata?.draft) {
-		throw error(404, 'Post not found');
-	}
-
-	return {
-		content: mod.default,
-		title: mod.metadata?.title ?? params.slug,
-		date: mod.metadata?.date ?? '',
-		description: mod.metadata?.description ?? '',
-	};
+	return post;
 }
 
-export async function entries() {
-	const modules = import.meta.glob(['/src/posts/*.md', '/src/posts/*.mdx'], { eager: true });
-	return Object.entries(modules)
-		.filter(([, mod]: [string, any]) => import.meta.env.DEV || !mod.metadata?.draft)
-		.map(([path]) => ({
-			slug: path.split('/').pop()!.replace(/\.mdx?$/, ''),
-		}));
+export function entries() {
+	return getPosts().map(({ slug }) => ({ slug }));
 }

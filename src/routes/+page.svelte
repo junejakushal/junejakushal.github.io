@@ -1,13 +1,3 @@
-<script lang="ts">
-	declare const __GIT_HASH__: string;
-	declare const __BUILD_TIME__: string;
-
-	const hash = __GIT_HASH__;
-	const builtAt = new Date(__BUILD_TIME__).toLocaleDateString('en-US', {
-		year: 'numeric', month: 'long', day: 'numeric'
-	});
-</script>
-
 <svelte:head>
 	<title>Kushal | About</title>
 </svelte:head>
