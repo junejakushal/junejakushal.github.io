@@ -52,6 +52,13 @@
 				<span class="text-gray-400 mx-2">/</span>
 				<span class="text-gray-500">b25079@astra.xlri.ac.in</span>
 			</li>
+			<li>
+				<a href="/pgpkey" class="text-gray-700 hover:text-gray-900 transition-colors">
+					PGP Key
+				</a>
+				<span class="text-gray-400 mx-2">/</span>
+				<span class="text-gray-500 font-mono text-xs">9C1D ACFA 5BE7 A583 8F21 DBD7 7DF7 E259 49AD 5B81</span>
+			</li>
 		</ul>
 	</div>
 
